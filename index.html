@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🧪 Mapa Conceptual – Propiedades de la Materia</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  
+  <div class="bg-layer" aria-hidden="true">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  
+  <div class="hint-banner" id="hintBanner" role="status">
+    <div class="hint-inner">
+      <div class="hint-icons">
+        <span>👆</span><span>🖱️</span>
+      </div>
+      <div class="hint-text">
+        <strong>Toca o haz clic</strong> en cualquier nodo para ver su contenido &nbsp;·&nbsp;
+        <strong>Expande o colapsa</strong> secciones completas con los botones de arriba
+      </div>
+      <button class="hint-close" id="hintClose" aria-label="Cerrar indicación">✕</button>
+    </div>
+  </div>
+
+
+  <header class="site-header">
+    <div class="header-badge">Química General · 0060_GRUPO 3P </div>
+    <h1 class="site-title">
+      <span class="emoji-spin">🧪</span>
+      <span>La Materia</span>
+    </h1>
+    <p class="site-subtitle">Todo lo que tiene <em>masa</em> y ocupa <em>espacio</em></p>
+
+    <div class="controls" role="toolbar">
+      <button class="ctrl-btn" id="expandAll">
+        <span>⊞</span> Expandir Todo
+      </button>
+      <button class="ctrl-btn" id="collapseAll">
+        <span>⊟</span> Colapsar Todo
+      </button>
+      <button class="ctrl-btn ctrl-reset" id="resetView">
+        <span>↺</span> Resetear Vista
+      </button>
+    </div>
+  </header>
+
+  <main class="map-wrapper" id="mapWrapper">
+
+
+    <svg id="svg-lines" aria-hidden="true"></svg>
+
+    <div class="map-tree" id="mapTree">
+
+ 
+      <div class="level level-0">
+        <div class="node root-node" id="root" data-info="root">
+          <div class="node-pulse"></div>
+          <span class="node-icon">⚛️</span>
+          <div class="node-label">MATERIA</div>
+          <div class="node-def">Todo lo que tiene masa y ocupa espacio</div>
+        </div>
+      </div>
+
+
+      <div class="level level-1" id="level1">
+
+  
+        <div class="branch" id="branch-props" data-color="cyan">
+          <div class="branch-connector" aria-hidden="true"></div>
+          <div class="node branch-node" id="props" data-color="cyan" data-info="props" tabindex="0" role="button" aria-expanded="false">
+            <span class="node-icon">🔬</span>
+            <div class="node-label">PROPIEDADES</div>
+            <div class="node-def">Características medibles</div>
+            <div class="node-toggle" aria-hidden="true">▾</div>
+          </div>
+          <div class="leaves" id="leaves-props">
+            <div class="node leaf-node" id="pgen" data-color="cyan" data-info="pgen" tabindex="0" role="button" aria-expanded="false">
+              <span class="node-icon">📐</span>
+              <div class="node-label">Generales</div>
+              <div class="node-def">Comunes a toda la materia</div>
+              <div class="node-toggle" aria-hidden="true">▾</div>
+              <div class="node-detail" id="detail-pgen">
+                <ul>
+                  <li>📏 Masa</li>
+                  <li>📦 Volumen</li>
+                  <li>💤 Inercia</li>
+                  <li>🧱 Impenetrabilidad</li>
+                  <li>✂️ Divisibilidad</li>
+                  <li>🕳️ Porosidad</li>
+                </ul>
+                <div class="example-tag">👉 Ej: una roca</div>
+              </div>
+            </div>
+            <div class="node leaf-node" id="pesp" data-color="cyan" data-info="pesp" tabindex="0" role="button" aria-expanded="false">
+              <span class="node-icon">🔍</span>
+              <div class="node-label">Específicas</div>
+              <div class="node-def">Identifican sustancias</div>
+              <div class="node-toggle" aria-hidden="true">▾</div>
+              <div class="node-detail" id="detail-pesp">
+                <div class="sub-group">
+                  <div class="sub-title">⚗️ Físicas</div>
+                  <ul>
+                    <li>⚖️ Densidad</li>
+                    <li>🌡️ Punto de fusión</li>
+                    <li>💧 Punto de ebullición</li>
+                    <li>🎨 Color</li>
+                    <li>🧪 Solubilidad</li>
+                  </ul>
+                  <div class="example-tag">👉 Agua hierve a 100°C</div>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-title">🔥 Químicas</div>
+                  <ul>
+                    <li>🔥 Combustión</li>
+                    <li>🦠 Oxidación</li>
+                    <li>⚡ Reactividad</li>
+                    <li>🧴 Acidez</li>
+                  </ul>
+                  <div class="example-tag">👉 Hierro se oxida</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+       
+        <div class="branch" id="branch-clasif" data-color="violet">
+          <div class="branch-connector" aria-hidden="true"></div>
+          <div class="node branch-node" id="clasif" data-color="violet" data-info="clasif" tabindex="0" role="button" aria-expanded="false">
+            <span class="node-icon">🗂️</span>
+            <div class="node-label">CLASIFICACIÓN</div>
+            <div class="node-def">Tipos de materia</div>
+            <div class="node-toggle" aria-hidden="true">▾</div>
+          </div>
+          <div class="leaves" id="leaves-clasif">
+            <div class="node leaf-node" id="spuras" data-color="violet" data-info="spuras" tabindex="0" role="button" aria-expanded="false">
+              <span class="node-icon">💎</span>
+              <div class="node-label">Sustancias Puras</div>
+              <div class="node-def">Composición fija</div>
+              <div class="node-toggle" aria-hidden="true">▾</div>
+              <div class="node-detail" id="detail-spuras">
+                <div class="sub-group">
+                  <div class="sub-title">⚛️ Elementos</div>
+                  <ul>
+                    <li>🌬️ Oxígeno</li>
+                    <li>🥇 Oro</li>
+                    <li>🪨 Hierro</li>
+                  </ul>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-title">🔗 Compuestos</div>
+                  <ul>
+                    <li>💧 Agua (H₂O)</li>
+                    <li>🧂 Sal (NaCl)</li>
+                    <li>🌫️ CO₂</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <div class="node leaf-node" id="mezclas" data-color="violet" data-info="mezclas" tabindex="0" role="button" aria-expanded="false">
+              <span class="node-icon">🌀</span>
+              <div class="node-label">Mezclas</div>
+              <div class="node-def">Unión física de sustancias</div>
+              <div class="node-toggle" aria-hidden="true">▾</div>
+              <div class="node-detail" id="detail-mezclas">
+                <div class="sub-group">
+                  <div class="sub-title">🔵 Homogéneas</div>
+                  <ul>
+                    <li>💨 Aire</li>
+                    <li>🧂 Agua con sal</li>
+                    <li>🥃 Alcohol con agua</li>
+                  </ul>
+                </div>
+                <div class="sub-group">
+                  <div class="sub-title">🔴 Heterogéneas</div>
+                  <ul>
+                    <li>🫙 Agua y aceite</li>
+                    <li>🏖️ Arena y agua</li>
+                    <li>🥗 Ensalada</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+        <div class="branch" id="branch-cambios" data-color="amber">
+          <div class="branch-connector" aria-hidden="true"></div>
+          <div class="node branch-node" id="cambios" data-color="amber" data-info="cambios" tabindex="0" role="button" aria-expanded="false">
+            <span class="node-icon">⚡</span>
+            <div class="node-label">CAMBIOS</div>
+            <div class="node-def">Transformaciones de la materia</div>
+            <div class="node-toggle" aria-hidden="true">▾</div>
+          </div>
+          <div class="leaves" id="leaves-cambios">
+            <div class="node leaf-node" id="cfis" data-color="amber" data-info="cfis" tabindex="0" role="button" aria-expanded="false">
+              <span class="node-icon">❄️</span>
+              <div class="node-label">Físicos</div>
+              <div class="node-def">No cambia la sustancia</div>
+              <div class="node-toggle" aria-hidden="true">▾</div>
+              <div class="node-detail" id="detail-cfis">
+                <ul>
+                  <li>💧 Derretir hielo</li>
+                  <li>✂️ Cortar papel</li>
+                  <li>🔨 Doblar metal</li>
+                  <li>🧊 Congelar agua</li>
+                </ul>
+                <div class="example-tag">👉 La sustancia es la misma</div>
+              </div>
+            </div>
+            <div class="node leaf-node" id="cquim" data-color="amber" data-info="cquim" tabindex="0" role="button" aria-expanded="false">
+              <span class="node-icon">🔥</span>
+              <div class="node-label">Químicos</div>
+              <div class="node-def">Se forman nuevas sustancias</div>
+              <div class="node-toggle" aria-hidden="true">▾</div>
+              <div class="node-detail" id="detail-cquim">
+                <ul>
+                  <li>🪵 Quemar madera</li>
+                  <li>🦠 Oxidación del hierro</li>
+                  <li>🧪 Fermentación</li>
+                  <li>💥 Explosión</li>
+                </ul>
+                <div class="example-tag">👉 Nueva sustancia creada</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+
+  <div class="tooltip" id="tooltip" role="tooltip"></div>
+
+  
+  <aside class="info-panel" id="infoPanel" aria-hidden="true">
+    <div class="panel-header">
+      <div class="panel-badge" id="panelBadge"></div>
+      <button class="panel-close" id="panelClose" aria-label="Cerrar panel">✕</button>
+    </div>
+    <div class="panel-content" id="panelContent"></div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>
